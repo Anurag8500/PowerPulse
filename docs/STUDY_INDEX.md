@@ -5,3 +5,4 @@ Compact index of every phase, commit title, key takeaway, main metric, and study
 | Phase | Commit Title | Key Takeaway | Main Metric | Doc Link |
 | --- | --- | --- | --- | --- |
 | 0 | `chore(setup): scaffold repo, config, readme attribution, and offline fixture` | Src-layout package, `.gitignore` safety rails, UCI CC BY 4.0 attribution, and 180-row offline fixture ready | 4/4 scaffold tests passing (no models trained) | [phase-00-setup.md](phase-00-setup.md) |
+| 1 | `feat(data): add UCI dataset downloader, strict loader, and raw audit` | Real 126.80 MB file audited: 0 missing timestamps, all 25,979 NaNs are full-row outages, 1,050 minor negative `unmetered_wh` rows | 2,075,259 rows audited; 12/12 tests passing | [phase-01-ingestion-audit.md](phase-01-ingestion-audit.md) |

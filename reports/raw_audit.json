@@ -1,0 +1,127 @@
+{
+  "source_path": "D:\\AI-ML_projects\\Powerpulse\\data\\raw\\household_power_consumption.txt",
+  "row_count": 2075259,
+  "column_count": 10,
+  "columns": [
+    "Date",
+    "Time",
+    "Global_active_power",
+    "Global_reactive_power",
+    "Voltage",
+    "Global_intensity",
+    "Sub_metering_1",
+    "Sub_metering_2",
+    "Sub_metering_3",
+    "timestamp"
+  ],
+  "memory_mb": 354.16,
+  "timestamp_start": "2006-12-16T17:24:00",
+  "timestamp_end": "2010-11-26T21:02:00",
+  "is_monotonic_increasing": true,
+  "duplicate_timestamps": 0,
+  "expected_1min_rows": 2075259,
+  "missing_timestamps_count": 0,
+  "full_numeric_missing_rows": 25979,
+  "partial_numeric_missing_rows": 0,
+  "missing_by_column": {
+    "Date": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "Time": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "Global_active_power": {
+      "count": 25979,
+      "pct": 1.2518
+    },
+    "Global_reactive_power": {
+      "count": 25979,
+      "pct": 1.2518
+    },
+    "Voltage": {
+      "count": 25979,
+      "pct": 1.2518
+    },
+    "Global_intensity": {
+      "count": 25979,
+      "pct": 1.2518
+    },
+    "Sub_metering_1": {
+      "count": 25979,
+      "pct": 1.2518
+    },
+    "Sub_metering_2": {
+      "count": 25979,
+      "pct": 1.2518
+    },
+    "Sub_metering_3": {
+      "count": 25979,
+      "pct": 1.2518
+    }
+  },
+  "negative_value_counts": {
+    "Global_active_power": 0,
+    "Global_reactive_power": 0,
+    "Voltage": 0,
+    "Global_intensity": 0,
+    "Sub_metering_1": 0,
+    "Sub_metering_2": 0,
+    "Sub_metering_3": 0
+  },
+  "sub_metering_exceeds_total_count": 1050,
+  "min_unmetered_wh": -2.4,
+  "mean_unmetered_wh": 9.3147,
+  "numeric_summary": {
+    "Global_active_power": {
+      "min": 0.076,
+      "median": 0.602,
+      "mean": 1.0916,
+      "max": 11.122,
+      "std": 1.0573
+    },
+    "Global_reactive_power": {
+      "min": 0.0,
+      "median": 0.1,
+      "mean": 0.1237,
+      "max": 1.39,
+      "std": 0.1127
+    },
+    "Voltage": {
+      "min": 223.2,
+      "median": 241.01,
+      "mean": 240.8399,
+      "max": 254.15,
+      "std": 3.24
+    },
+    "Global_intensity": {
+      "min": 0.2,
+      "median": 2.6,
+      "mean": 4.6278,
+      "max": 48.4,
+      "std": 4.4444
+    },
+    "Sub_metering_1": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 1.1219,
+      "max": 88.0,
+      "std": 6.153
+    },
+    "Sub_metering_2": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 1.2985,
+      "max": 80.0,
+      "std": 5.822
+    },
+    "Sub_metering_3": {
+      "min": 0.0,
+      "median": 1.0,
+      "mean": 6.4584,
+      "max": 31.0,
+      "std": 8.4372
+    }
+  }
+}
