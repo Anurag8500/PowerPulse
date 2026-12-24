@@ -1,0 +1,34 @@
+{
+  "raw_path": "D:\\AI-ML_projects\\Powerpulse\\data\\raw\\household_power_consumption.txt",
+  "hourly_path": "D:\\AI-ML_projects\\Powerpulse\\data\\processed\\hourly_power.csv",
+  "daily_path": "D:\\AI-ML_projects\\Powerpulse\\data\\processed\\daily_power.csv",
+  "min_valid_minutes_per_hour": 45,
+  "min_valid_hours_per_day": 18,
+  "minute_cleaning": {
+    "minute_rows": 2075259,
+    "duplicate_rows_dropped": 0,
+    "timestamp_gaps_inserted": 0,
+    "valid_minute_rows": 2049280,
+    "missing_minute_rows": 25979,
+    "sub_metering_exceeds_total_clipped": 1050,
+    "min_raw_unmetered_wh_per_min": -2.4
+  },
+  "validation": {
+    "hourly_rows": 34589,
+    "valid_hourly_rows": 34151,
+    "invalid_hourly_rows": 438,
+    "hourly_valid_pct": 98.7337,
+    "hourly_mean_kwh": 1.0916,
+    "hourly_max_kwh": 6.5605,
+    "hourly_mean_unmetered_wh": 558.8691,
+    "hourly_mean_unmetered_share": 0.6167,
+    "hourly_max_balance_diff_wh": 2.7667,
+    "daily_rows": 1442,
+    "valid_daily_rows": 1420,
+    "invalid_daily_rows": 22,
+    "daily_valid_pct": 98.4743,
+    "daily_mean_kwh": 26.1872,
+    "daily_max_kwh": 79.5564,
+    "daily_min_kwh": 4.1716
+  }
+}
