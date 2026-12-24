@@ -2,7 +2,7 @@
 
 Electricity consumption forecasting, residual-based wastage/anomaly detection, and Time-of-Use (ToU) peak-shaving savings analysis built on the **UCI Individual Household Electric Power Consumption** dataset (2,075,259 1-minute readings).
 
-> **Status:** Phase 0 (repository scaffold and offline test fixture). No models are trained yet.
+> **Status:** Phases 0–3 complete (scaffold, UCI audit, cleaning/resampling, EDA & VIF). No forecasting models are trained yet.
 
 ## Questions PowerPulse Will Answer
 
@@ -48,10 +48,10 @@ Powerpulse/
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 0 | Repo scaffold, `.gitignore`, packaging, README, offline fixture, study index | In progress |
-| 1 | Dataset download/load script + raw audit | Planned |
-| 2 | Cleaning, validation & resampling (1-min to hourly/daily, kW to kWh, `unmetered_wh`) | Planned |
-| 3 | EDA + saved plots + multicollinearity/VIF analysis | Planned |
+| 0 | Repo scaffold, `.gitignore`, packaging, README, offline fixture, study index | Done |
+| 1 | Dataset download/load script + raw audit | Done |
+| 2 | Cleaning, validation & resampling (1-min to hourly/daily, kW to kWh, `unmetered_wh`) | Done |
+| 3 | EDA + saved plots + multicollinearity/VIF analysis | Done |
 | 4 | Chronological split + leak-free lag/rolling/cyclical features | Planned |
 | 5 | Naive persistence baseline + Simple Linear Regression | Planned |
 | 6 | Multiple Linear Regression + OLS residual assumption audit | Planned |

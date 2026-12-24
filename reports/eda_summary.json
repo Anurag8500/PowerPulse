@@ -1,0 +1,379 @@
+{
+  "hourly_summary": {
+    "count": 34151,
+    "mean": 1.0916,
+    "median": 0.8027,
+    "std": 0.8976,
+    "min": 0.124,
+    "p25": 0.3419,
+    "p75": 1.5793,
+    "p90": 2.3451,
+    "p95": 2.8656,
+    "p99": 3.9267,
+    "max": 6.5605,
+    "skewness": 1.2974
+  },
+  "daily_summary": {
+    "count": 1420,
+    "mean": 26.1872,
+    "median": 25.9211,
+    "std": 9.9981,
+    "min": 4.1716,
+    "p25": 19.6358,
+    "p75": 31.6569,
+    "p90": 38.2261,
+    "p95": 43.9864,
+    "p99": 55.2813,
+    "max": 79.5564,
+    "skewness": 0.5658
+  },
+  "peak_hours_top3": [
+    20,
+    21,
+    19
+  ],
+  "off_peak_hours_bottom3": [
+    4,
+    3,
+    5
+  ],
+  "diurnal_profile": {
+    "0": {
+      "mean": 0.6594,
+      "median": 0.392,
+      "p25": 0.3167,
+      "p75": 0.7821
+    },
+    "1": {
+      "mean": 0.5393,
+      "median": 0.3473,
+      "p25": 0.2937,
+      "p75": 0.5387
+    },
+    "2": {
+      "mean": 0.4806,
+      "median": 0.3321,
+      "p25": 0.2901,
+      "p75": 0.4499
+    },
+    "3": {
+      "mean": 0.4448,
+      "median": 0.3254,
+      "p25": 0.2847,
+      "p75": 0.4065
+    },
+    "4": {
+      "mean": 0.4438,
+      "median": 0.3252,
+      "p25": 0.2808,
+      "p75": 0.4169
+    },
+    "5": {
+      "mean": 0.4537,
+      "median": 0.3233,
+      "p25": 0.2817,
+      "p75": 0.443
+    },
+    "6": {
+      "mean": 0.7916,
+      "median": 0.6787,
+      "p25": 0.3481,
+      "p75": 1.0919
+    },
+    "7": {
+      "mean": 1.5022,
+      "median": 1.5797,
+      "p25": 0.6021,
+      "p75": 2.1752
+    },
+    "8": {
+      "mean": 1.4612,
+      "median": 1.4882,
+      "p25": 0.9098,
+      "p75": 1.9239
+    },
+    "9": {
+      "mean": 1.3316,
+      "median": 1.3977,
+      "p25": 0.8443,
+      "p75": 1.7319
+    },
+    "10": {
+      "mean": 1.2608,
+      "median": 1.3617,
+      "p25": 0.6421,
+      "p75": 1.5785
+    },
+    "11": {
+      "mean": 1.2458,
+      "median": 1.3253,
+      "p25": 0.4934,
+      "p75": 1.6219
+    },
+    "12": {
+      "mean": 1.2071,
+      "median": 1.176,
+      "p25": 0.4277,
+      "p75": 1.6398
+    },
+    "13": {
+      "mean": 1.1446,
+      "median": 1.0112,
+      "p25": 0.3645,
+      "p75": 1.5865
+    },
+    "14": {
+      "mean": 1.0834,
+      "median": 0.8527,
+      "p25": 0.3504,
+      "p75": 1.5648
+    },
+    "15": {
+      "mean": 0.9908,
+      "median": 0.6392,
+      "p25": 0.3436,
+      "p75": 1.4661
+    },
+    "16": {
+      "mean": 0.9489,
+      "median": 0.6321,
+      "p25": 0.3455,
+      "p75": 1.4047
+    },
+    "17": {
+      "mean": 1.0539,
+      "median": 0.7205,
+      "p25": 0.3741,
+      "p75": 1.4822
+    },
+    "18": {
+      "mean": 1.3264,
+      "median": 1.0386,
+      "p25": 0.487,
+      "p75": 1.8247
+    },
+    "19": {
+      "mean": 1.7333,
+      "median": 1.5932,
+      "p25": 0.8154,
+      "p75": 2.4868
+    },
+    "20": {
+      "mean": 1.8991,
+      "median": 1.8481,
+      "p25": 0.998,
+      "p75": 2.6313
+    },
+    "21": {
+      "mean": 1.8782,
+      "median": 1.8321,
+      "p25": 1.107,
+      "p75": 2.57
+    },
+    "22": {
+      "mean": 1.4127,
+      "median": 1.3115,
+      "p25": 0.718,
+      "p75": 1.9258
+    },
+    "23": {
+      "mean": 0.9021,
+      "median": 0.6377,
+      "p25": 0.3709,
+      "p75": 1.2257
+    }
+  },
+  "weekday_profile": {
+    "Mon": 0.9996,
+    "Tue": 1.0699,
+    "Wed": 1.0827,
+    "Thu": 0.9818,
+    "Fri": 1.0434,
+    "Sat": 1.2479,
+    "Sun": 1.2203
+  },
+  "monthly_profile": {
+    "Jan": 35.0729,
+    "Feb": 31.21,
+    "Mar": 29.553,
+    "Apr": 25.1573,
+    "May": 24.7097,
+    "Jun": 21.8336,
+    "Jul": 16.8088,
+    "Aug": 13.7095,
+    "Sep": 23.4067,
+    "Oct": 27.2888,
+    "Nov": 30.996,
+    "Dec": 35.6601
+  },
+  "sub_metering_shares": {
+    "sub_metering_1_wh": 0.0617,
+    "sub_metering_2_wh": 0.0714,
+    "sub_metering_3_wh": 0.355,
+    "unmetered_wh": 0.512
+  },
+  "correlation_matrix": {
+    "global_active_kwh": {
+      "global_active_kwh": 1.0,
+      "global_reactive_power_kw": 0.3123,
+      "voltage_v": -0.3794,
+      "global_intensity_a": 0.9994,
+      "sub_metering_1_wh": 0.4965,
+      "sub_metering_2_wh": 0.4403,
+      "sub_metering_3_wh": 0.6955,
+      "unmetered_wh": 0.7548
+    },
+    "global_reactive_power_kw": {
+      "global_active_kwh": 0.3123,
+      "global_reactive_power_kw": 1.0,
+      "voltage_v": -0.1475,
+      "global_intensity_a": 0.3284,
+      "sub_metering_1_wh": 0.3287,
+      "sub_metering_2_wh": 0.2569,
+      "sub_metering_3_wh": 0.1035,
+      "unmetered_wh": 0.202
+    },
+    "voltage_v": {
+      "global_active_kwh": -0.3794,
+      "global_reactive_power_kw": -0.1475,
+      "voltage_v": 1.0,
+      "global_intensity_a": -0.3928,
+      "sub_metering_1_wh": -0.2078,
+      "sub_metering_2_wh": -0.163,
+      "sub_metering_3_wh": -0.2773,
+      "unmetered_wh": -0.2683
+    },
+    "global_intensity_a": {
+      "global_active_kwh": 0.9994,
+      "global_reactive_power_kw": 0.3284,
+      "voltage_v": -0.3928,
+      "global_intensity_a": 1.0,
+      "sub_metering_1_wh": 0.5049,
+      "sub_metering_2_wh": 0.4476,
+      "sub_metering_3_wh": 0.6857,
+      "unmetered_wh": 0.7552
+    },
+    "sub_metering_1_wh": {
+      "global_active_kwh": 0.4965,
+      "global_reactive_power_kw": 0.3287,
+      "voltage_v": -0.2078,
+      "global_intensity_a": 0.5049,
+      "sub_metering_1_wh": 1.0,
+      "sub_metering_2_wh": 0.1156,
+      "sub_metering_3_wh": 0.1953,
+      "unmetered_wh": 0.238
+    },
+    "sub_metering_2_wh": {
+      "global_active_kwh": 0.4403,
+      "global_reactive_power_kw": 0.2569,
+      "voltage_v": -0.163,
+      "global_intensity_a": 0.4476,
+      "sub_metering_1_wh": 0.1156,
+      "sub_metering_2_wh": 1.0,
+      "sub_metering_3_wh": 0.1244,
+      "unmetered_wh": 0.1293
+    },
+    "sub_metering_3_wh": {
+      "global_active_kwh": 0.6955,
+      "global_reactive_power_kw": 0.1035,
+      "voltage_v": -0.2773,
+      "global_intensity_a": 0.6857,
+      "sub_metering_1_wh": 0.1953,
+      "sub_metering_2_wh": 0.1244,
+      "sub_metering_3_wh": 1.0,
+      "unmetered_wh": 0.2226
+    },
+    "unmetered_wh": {
+      "global_active_kwh": 0.7548,
+      "global_reactive_power_kw": 0.202,
+      "voltage_v": -0.2683,
+      "global_intensity_a": 0.7552,
+      "sub_metering_1_wh": 0.238,
+      "sub_metering_2_wh": 0.1293,
+      "sub_metering_3_wh": 0.2226,
+      "unmetered_wh": 1.0
+    }
+  },
+  "vif_all_predictors": [
+    {
+      "feature": "global_intensity_a",
+      "r_squared": 0.999492,
+      "vif": 1968.9874,
+      "flag": "severe (>10)"
+    },
+    {
+      "feature": "unmetered_wh",
+      "r_squared": 0.998314,
+      "vif": 593.202,
+      "flag": "severe (>10)"
+    },
+    {
+      "feature": "sub_metering_3_wh",
+      "r_squared": 0.997761,
+      "vif": 446.5316,
+      "flag": "severe (>10)"
+    },
+    {
+      "feature": "sub_metering_2_wh",
+      "r_squared": 0.993725,
+      "vif": 159.3659,
+      "flag": "severe (>10)"
+    },
+    {
+      "feature": "sub_metering_1_wh",
+      "r_squared": 0.991339,
+      "vif": 115.466,
+      "flag": "severe (>10)"
+    },
+    {
+      "feature": "voltage_v",
+      "r_squared": 0.389585,
+      "vif": 1.6382,
+      "flag": "ok"
+    },
+    {
+      "feature": "global_reactive_power_kw",
+      "r_squared": 0.373799,
+      "vif": 1.5969,
+      "flag": "ok"
+    }
+  ],
+  "vif_without_intensity": [
+    {
+      "feature": "global_reactive_power_kw",
+      "r_squared": 0.168381,
+      "vif": 1.2025,
+      "flag": "ok"
+    },
+    {
+      "feature": "sub_metering_1_wh",
+      "r_squared": 0.164303,
+      "vif": 1.1966,
+      "flag": "ok"
+    },
+    {
+      "feature": "voltage_v",
+      "r_squared": 0.145981,
+      "vif": 1.1709,
+      "flag": "ok"
+    },
+    {
+      "feature": "unmetered_wh",
+      "r_squared": 0.136652,
+      "vif": 1.1583,
+      "flag": "ok"
+    },
+    {
+      "feature": "sub_metering_3_wh",
+      "r_squared": 0.116901,
+      "vif": 1.1324,
+      "flag": "ok"
+    },
+    {
+      "feature": "sub_metering_2_wh",
+      "r_squared": 0.088072,
+      "vif": 1.0966,
+      "flag": "ok"
+    }
+  ]
+}
