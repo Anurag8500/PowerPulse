@@ -1,0 +1,98 @@
+{
+  "split_sizes": {
+    "train": 23106,
+    "val": 4951,
+    "test": 4952
+  },
+  "slr_params": {
+    "feature": "lag_1h",
+    "intercept": 0.304627,
+    "slope": 0.719232
+  },
+  "models": {
+    "naive_lag1h": {
+      "train": {
+        "mae": 0.4468,
+        "mse": 0.4852,
+        "rmse": 0.6965,
+        "r2": 0.4389,
+        "mape_pct": 49.2,
+        "smape_pct": 39.66
+      },
+      "val": {
+        "mae": 0.464,
+        "mse": 0.4775,
+        "rmse": 0.691,
+        "r2": 0.3981,
+        "mape_pct": 45.31,
+        "smape_pct": 37.92
+      },
+      "test": {
+        "mae": 0.386,
+        "mse": 0.3416,
+        "rmse": 0.5845,
+        "r2": 0.3191,
+        "mape_pct": 46.33,
+        "smape_pct": 38.64
+      }
+    },
+    "seasonal_naive_lag24h": {
+      "train": {
+        "mae": 0.6637,
+        "mse": 0.9834,
+        "rmse": 0.9916,
+        "r2": -0.1373,
+        "mape_pct": 86.64,
+        "smape_pct": 56.63
+      },
+      "val": {
+        "mae": 0.6624,
+        "mse": 0.9159,
+        "rmse": 0.957,
+        "r2": -0.1545,
+        "mape_pct": 75.94,
+        "smape_pct": 52.63
+      },
+      "test": {
+        "mae": 0.5096,
+        "mse": 0.573,
+        "rmse": 0.757,
+        "r2": -0.1421,
+        "mape_pct": 66.56,
+        "smape_pct": 49.02
+      }
+    },
+    "simple_linear_regression": {
+      "train": {
+        "mae": 0.4592,
+        "mse": 0.4169,
+        "rmse": 0.6457,
+        "r2": 0.5178,
+        "mape_pct": 66.97,
+        "smape_pct": 48.54
+      },
+      "val": {
+        "mae": 0.457,
+        "mse": 0.408,
+        "rmse": 0.6388,
+        "r2": 0.4857,
+        "mape_pct": 53.17,
+        "smape_pct": 42.06
+      },
+      "test": {
+        "mae": 0.3923,
+        "mse": 0.286,
+        "rmse": 0.5348,
+        "r2": 0.43,
+        "mape_pct": 57.86,
+        "smape_pct": 43.97
+      }
+    }
+  },
+  "vs_naive_lag1h_test": {
+    "slr_rmse_improvement_pct": 8.5,
+    "slr_mae_improvement_pct": -1.63,
+    "seasonal_naive_rmse_improvement_pct": -29.51,
+    "seasonal_naive_mae_improvement_pct": -32.02
+  }
+}
