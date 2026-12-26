@@ -1,0 +1,76 @@
+{
+  "split_sizes": {
+    "train": 893,
+    "val_calibration": 192,
+    "test": 192
+  },
+  "daily_model": {
+    "best_alpha": 100.0,
+    "naive_lag1d_test": {
+      "mae": 4.3492,
+      "mse": 36.8373,
+      "rmse": 6.0694,
+      "r2": 0.3001,
+      "mape_pct": 19.11,
+      "smape_pct": 18.35
+    },
+    "seasonal_naive_lag7d_test": {
+      "mae": 5.6221,
+      "mse": 61.7117,
+      "rmse": 7.8557,
+      "r2": -0.1726,
+      "mape_pct": 27.82,
+      "smape_pct": 25.3
+    },
+    "ridge_test": {
+      "mae": 4.0163,
+      "mse": 29.6232,
+      "rmse": 5.4427,
+      "r2": 0.4371,
+      "mape_pct": 20.92,
+      "smape_pct": 18.85
+    },
+    "vs_naive_lag1d_rmse_pct": 10.33,
+    "vs_naive_lag7d_rmse_pct": 30.72,
+    "pi_80": {
+      "target_coverage_pct": 80.0,
+      "empirical_coverage_pct": 83.33,
+      "mean_width_kwh": 13.5092
+    },
+    "pi_95": {
+      "target_coverage_pct": 95.0,
+      "empirical_coverage_pct": 96.35,
+      "mean_width_kwh": 23.1025
+    }
+  },
+  "monthly_30d_model": {
+    "best_alpha": 31.6228,
+    "naive_last30d_test": {
+      "mae": 107.2479,
+      "mse": 17934.5894,
+      "rmse": 133.9201,
+      "r2": 0.2221,
+      "mape_pct": 19.47,
+      "smape_pct": 17.69
+    },
+    "ridge_test": {
+      "mae": 80.3448,
+      "mse": 9421.3171,
+      "rmse": 97.0635,
+      "r2": 0.5914,
+      "mape_pct": 13.96,
+      "smape_pct": 13.41
+    },
+    "vs_naive_last30d_rmse_pct": 27.52,
+    "pi_80": {
+      "target_coverage_pct": 80.0,
+      "empirical_coverage_pct": 56.25,
+      "mean_width_kwh": 174.3481
+    },
+    "pi_95": {
+      "target_coverage_pct": 95.0,
+      "empirical_coverage_pct": 72.4,
+      "mean_width_kwh": 243.305
+    }
+  }
+}
