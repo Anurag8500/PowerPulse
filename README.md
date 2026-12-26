@@ -2,7 +2,7 @@
 
 Electricity consumption forecasting, residual-based wastage/anomaly detection, and Time-of-Use (ToU) peak-shaving savings analysis built on the **UCI Individual Household Electric Power Consumption** dataset (2,075,259 1-minute readings).
 
-> **Status:** Phases 0–8 complete (through Daily & rolling 30-day monthly Ridge forecasters with empirical prediction intervals). Daily RMSE `5.44 kWh` (+10.33% vs Naive); 30-day RMSE `97.06 kWh` (+27.52% vs Naive). Ready for Phase 9.
+> **Status:** Phases 0–9 complete (through residual-based wastage/anomaly detection using training-only Z-score and MAD thresholds). Ready for Phase 10 Logistic Regression risk model.
 
 ## Questions PowerPulse Will Answer
 
@@ -57,7 +57,7 @@ Powerpulse/
 | 6 | Multiple Linear Regression + OLS residual assumption audit | Done |
 | 7 | Ridge Regression (`RidgeCV` + `TimeSeriesSplit`) + shrinkage comparison | Done |
 | 8 | Daily & rolling 30-day monthly forecaster with prediction intervals | Done |
-| 9 | Residual-based wastage/anomaly detection (training-only thresholds) | Planned |
+| 9 | Residual-based wastage/anomaly detection (training-only thresholds) | Done |
 | 10 | Logistic Regression for next-hour (`t+1`) high-usage/anomaly risk | Planned |
 | 11 | Configurable flat & Time-of-Use peak-shaving savings simulator | Planned |
 | 12 | Serialized `sklearn` pipelines (`joblib`) + inference CLI | Planned |
