@@ -2,7 +2,7 @@
 
 Electricity consumption forecasting, residual-based wastage/anomaly detection, and Time-of-Use (ToU) peak-shaving savings analysis built on the **UCI Individual Household Electric Power Consumption** dataset (2,075,259 1-minute readings).
 
-> **Status:** Phases 0–13 complete (through FastAPI REST backend with 9 typed endpoints and offline tests). Ready for Phase 14 Dashboard UI.
+> **Status:** Phases 0–14 complete (through zero-dependency Dashboard UI served by FastAPI at `/`). Ready for final Phase 15 CI & README polish.
 
 ## Questions PowerPulse Will Answer
 
@@ -62,7 +62,7 @@ Powerpulse/
 | 11 | Configurable flat & Time-of-Use peak-shaving savings simulator | Done |
 | 12 | Serialized `sklearn` pipelines (`joblib`) + inference CLI | Done |
 | 13 | FastAPI REST backend + API tests | Done |
-| 14 | Dashboard UI | Planned |
+| 14 | Dashboard UI | Done |
 | 15 | End-to-end pytest, GitHub Actions CI, polished README with real metrics | Planned |
 
 ## Time-Series & ML Integrity Rules

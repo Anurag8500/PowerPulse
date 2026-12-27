@@ -8,6 +8,7 @@ from typing import Any
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from powerpulse.config import MODELS_DIR
@@ -94,6 +95,9 @@ class _AppRuntime:
         return self._predictor, self._hourly_df, self._features_df, self._daily_df
 
 
+DEFAULT_DASHBOARD_PATH = Path(__file__).resolve().parent / "static" / "index.html"
+
+
 def create_app(
     models_dir: Path = MODELS_DIR,
     hourly_path: Path = DEFAULT_HOURLY_PATH,
@@ -120,6 +124,12 @@ def create_app(
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @app.get("/", include_in_schema=False)
+    def dashboard() -> FileResponse:
+        if not DEFAULT_DASHBOARD_PATH.is_file():
+            raise HTTPException(status_code=404, detail="Dashboard UI file not found.")
+        return FileResponse(DEFAULT_DASHBOARD_PATH, media_type="text/html")
 
     @app.get("/health")
     def health() -> dict[str, Any]:

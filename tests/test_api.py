@@ -76,6 +76,7 @@ def test_all_api_routes_registered_and_happy_path(tmp_path: Path) -> None:
     routes = _route_map(app)
 
     expected = {
+        ("GET", "/"),
         ("GET", "/health"),
         ("GET", "/api/v1/metadata"),
         ("GET", "/api/v1/summary"),
@@ -87,6 +88,11 @@ def test_all_api_routes_registered_and_happy_path(tmp_path: Path) -> None:
         ("GET", "/api/v1/timeseries"),
     }
     assert expected.issubset(routes.keys())
+
+    ui = routes[("GET", "/")]()
+    assert ui.media_type == "text/html"
+    assert Path(ui.path).is_file()
+    assert "PowerPulse" in Path(ui.path).read_text(encoding="utf-8")
 
     health = routes[("GET", "/health")]()
     assert health["status"] == "ok"

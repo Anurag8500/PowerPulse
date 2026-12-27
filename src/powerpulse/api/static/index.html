@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PowerPulse — Household Electricity Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --good: #4ade80;
+      --warn: #fbbf24;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem;
+      background: #0b3b24; color: var(--good); border: 1px solid #166534;
+    }
+    .pill.err { background: #3f1d1d; color: var(--bad); border-color: #7f1d1d; }
+    .grid {
+      display: grid; gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      margin-bottom: 18px;
+    }
+    .grid-2 { display: grid; gap: 16px; grid-template-columns: 1.3fr 1fr; margin-bottom: 18px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 10px; font-size: 0.82rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted);
+    }
+    .metric { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 0.84rem; margin-top: 6px; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; font-size: 0.9rem; }
+    .bar-bg { background: #0f172a; border-radius: 999px; height: 10px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
+    .badge.low { background: #0b3b24; color: var(--good); }
+    .badge.elevated { background: #422006; color: var(--warn); }
+    .badge.high { background: #3f1d1d; color: var(--bad); }
+    .controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--muted); }
+    input, button {
+      background: #0f172a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 10px; font-size: 0.9rem;
+    }
+    button {
+      background: var(--accent); color: #0f172a; border: none; font-weight: 600; cursor: pointer;
+    }
+    button:hover { opacity: 0.92; }
+    .inline-form { display: flex; gap: 8px; margin-top: 10px; }
+    .inline-form input { width: 110px; }
+    svg { width: 100%; height: auto; display: block; }
+    footer { color: var(--muted); font-size: 0.78rem; margin-top: 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>PowerPulse</h1>
+        <div class="subtitle">Forecasting, wastage detection, next-hour risk &amp; Time-of-Use savings</div>
+      </div>
+      <div id="status-pill" class="pill">Connecting to API...</div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Q1 · Next-Hour Forecast</h2>
+        <div class="metric" id="q1-hour">— kWh</div>
+        <div class="meta" id="q1-day">Next day: —</div>
+        <div class="meta" id="q1-month">Next 30 days: —</div>
+      </div>
+
+      <div class="card">
+        <h2>Q2 · Wastage Check (MAD &gt; 3.5)</h2>
+        <div id="q2-badge" class="badge low">—</div>
+        <div class="meta" id="q2-detail">Residual: —</div>
+        <div class="inline-form">
+          <input id="wastage-input" type="number" step="0.1" min="0" max="50" placeholder="Test kWh" />
+          <button id="wastage-btn" type="button">Check</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Q3 · Next-Hour High-Usage Risk</h2>
+        <div class="metric" id="q3-prob">—%</div>
+        <div class="bar-bg"><div id="q3-bar" class="bar-fill" style="width:0%"></div></div>
+        <div class="meta" id="q3-detail">Threshold: —</div>
+      </div>
+
+      <div class="card">
+        <h2>Q4 · Energy Breakdown (7 Days)</h2>
+        <div id="q4-bars"></div>
+        <div class="meta" id="q4-total">Total: —</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Recent Hourly Active Energy (Last 168 Hours)</h2>
+        <svg id="ts-chart" viewBox="0 0 640 220" aria-label="Hourly kWh line chart"></svg>
+        <div class="meta" id="ts-caption">Loading series...</div>
+      </div>
+
+      <div class="card">
+        <h2>Q5 · Time-of-Use Peak-Shaving Simulator</h2>
+        <div class="controls">
+          <label>Flat Rate ($/kWh)<input id="flat-rate" type="number" step="0.01" min="0" value="0.18" /></label>
+          <label>Peak Rate ($/kWh)<input id="peak-rate" type="number" step="0.01" min="0" value="0.32" /></label>
+          <label>Off-Peak Rate ($/kWh)<input id="off-rate" type="number" step="0.01" min="0" value="0.12" /></label>
+          <label>Shift Peak (%)<input id="shift-pct" type="number" step="5" min="0" max="100" value="30" /></label>
+        </div>
+        <button id="sim-btn" type="button" style="width:100%; margin-bottom:10px;">Run Simulation</button>
+        <div id="q5-summary" class="meta"></div>
+        <svg id="tou-chart" viewBox="0 0 420 170" aria-label="ToU savings sweep chart"></svg>
+      </div>
+    </section>
+
+    <footer>
+      Data: UCI Individual Household Electric Power Consumption (CC BY 4.0) · Built with FastAPI + scikit-learn
+    </footer>
+  </div>
+
+  <script>
+    const fmt = (n, d = 2) => Number(n).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    function drawLineChart(svgId, points, key, color) {
+      const svg = document.getElementById(svgId);
+      if (!points || points.length < 2) { svg.innerHTML = ""; return; }
+      const W = 640, H = 220, pad = { l: 42, r: 12, t: 14, b: 26 };
+      const vals = points.map(p => Number(p[key]));
+      const minV = 0, maxV = Math.max(...vals, 0.5) * 1.1;
+      const sx = i => pad.l + (i / (points.length - 1)) * (W - pad.l - pad.r);
+      const sy = v => H - pad.b - ((v - minV) / (maxV - minV)) * (H - pad.t - pad.b);
+      const line = vals.map((v, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+      const area = `${line} L${sx(vals.length - 1).toFixed(1)},${H - pad.b} L${pad.l},${H - pad.b} Z`;
+      const mid = (maxV / 2).toFixed(1);
+      svg.innerHTML = `
+        <line x1="${pad.l}" y1="${sy(0)}" x2="${W - pad.r}" y2="${sy(0)}" stroke="#334155" />
+        <line x1="${pad.l}" y1="${sy(maxV / 2)}" x2="${W - pad.r}" y2="${sy(maxV / 2)}" stroke="#1e293b" stroke-dasharray="4 4" />
+        <text x="6" y="${sy(maxV) + 10}" fill="#94a3b8" font-size="11">${maxV.toFixed(1)}</text>
+        <text x="6" y="${sy(maxV / 2) + 4}" fill="#94a3b8" font-size="11">${mid}</text>
+        <text x="14" y="${sy(0) + 4}" fill="#94a3b8" font-size="11">0.0</text>
+        <path d="${area}" fill="${color}" fill-opacity="0.16" />
+        <path d="${line}" fill="none" stroke="${color}" stroke-width="2" />
+      `;
+    }
+
+    function drawTouSweep(sweep) {
+      const svg = document.getElementById("tou-chart");
+      if (!sweep || sweep.length < 2) { svg.innerHTML = ""; return; }
+      const W = 420, H = 170, pad = { l: 50, r: 14, t: 14, b: 26 };
+      const allY = sweep.flatMap(r => [r.annual_flat_cost, r.annual_tou_cost]);
+      const minY = Math.min(...allY) * 0.95, maxY = Math.max(...allY) * 1.04;
+      const sx = i => pad.l + (i / (sweep.length - 1)) * (W - pad.l - pad.r);
+      const sy = v => H - pad.b - ((v - minY) / (maxY - minY || 1)) * (H - pad.t - pad.b);
+      const flatPath = sweep.map((r, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(r.annual_flat_cost).toFixed(1)}`).join(" ");
+      const touPath = sweep.map((r, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(r.annual_tou_cost).toFixed(1)}`).join(" ");
+      const labels = sweep.map((r, i) => `<text x="${sx(i)}" y="${H - 6}" text-anchor="middle" fill="#94a3b8" font-size="10">${r.shift_pct}%</text>`).join("");
+      svg.innerHTML = `
+        <line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#334155" />
+        <text x="4" y="${sy(maxY) + 10}" fill="#94a3b8" font-size="10">$${Math.round(maxY)}</text>
+        <text x="4" y="${sy(minY) + 4}" fill="#94a3b8" font-size="10">$${Math.round(minY)}</text>
+        <path d="${flatPath}" fill="none" stroke="#94a3b8" stroke-dasharray="5 4" stroke-width="2" />
+        <path d="${touPath}" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+        ${labels}
+      `;
+    }
+
+    function renderWastage(w) {
+      const badge = document.getElementById("q2-badge");
+      badge.textContent = w.is_wastage_mad ? "Wastage Alert" : "Normal Usage";
+      badge.className = `badge ${w.is_wastage_mad ? "high" : "low"}`;
+      document.getElementById("q2-detail").textContent =
+        `Actual ${fmt(w.actual_kwh)} vs expected ${fmt(w.expected_kwh)} kWh (residual ${fmt(w.residual_kwh)}, MAD score ${fmt(w.mad_score)})`;
+    }
+
+    function renderSummary(s) {
+      const f = s.q1_forecast;
+      document.getElementById("q1-hour").textContent = `${fmt(f.next_hour_kwh, 3)} kWh`;
+      document.getElementById("q1-day").textContent =
+        `Next day: ${fmt(f.next_day.point_kwh, 1)} kWh (80% PI ${fmt(f.next_day.pi_80_kwh[0], 1)}–${fmt(f.next_day.pi_80_kwh[1], 1)})`;
+      document.getElementById("q1-month").textContent =
+        `Next 30d: ${fmt(f.next_30_days.point_kwh, 0)} kWh (80% PI ${fmt(f.next_30_days.pi_80_kwh[0], 0)}–${fmt(f.next_30_days.pi_80_kwh[1], 0)})`;
+
+      renderWastage(s.q2_wastage);
+
+      const r = s.q3_high_usage_risk;
+      const pct = Math.round(r.probability * 1000) / 10;
+      document.getElementById("q3-prob").textContent = `${fmt(pct, 1)}%`;
+      const bar = document.getElementById("q3-bar");
+      bar.style.width = `${Math.min(pct, 100)}%`;
+      bar.style.background = r.risk_level === "high" ? "var(--bad)" : (r.risk_level === "elevated" ? "var(--warn)" : "var(--good)");
+      document.getElementById("q3-detail").textContent =
+        `Risk: ${r.risk_level} (threshold > ${fmt(r.high_usage_threshold_kwh, 2)} kWh)`;
+
+      const u = s.q4_unmetered_last_7d;
+      const labels = [
+        ["unmetered_wh", "Unmetered", "#f87171"],
+        ["sub_metering_3_wh", "Water/AC", "#4ade80"],
+        ["sub_metering_2_wh", "Laundry", "#fbbf24"],
+        ["sub_metering_1_wh", "Kitchen", "#38bdf8"],
+      ];
+      document.getElementById("q4-bars").innerHTML = labels.map(([k, name, c]) => {
+        const v = u.shares_pct[k] || 0;
+        return `<div class="row"><span>${name}</span><strong>${fmt(v, 1)}%</strong></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:${v}%;background:${c}"></div></div>`;
+      }).join("");
+      document.getElementById("q4-total").textContent = `Total: ${fmt(u.total_kwh, 1)} kWh (${u.hours_analyzed}h)`;
+    }
+
+    async function runSimulation() {
+      const body = {
+        currency: "USD",
+        flat_rate_per_kwh: Number(document.getElementById("flat-rate").value),
+        mid_peak_rate_per_kwh: Number(document.getElementById("flat-rate").value),
+        peak_rate_per_kwh: Number(document.getElementById("peak-rate").value),
+        off_peak_rate_per_kwh: Number(document.getElementById("off-rate").value),
+        shift_fraction: Number(document.getElementById("shift-pct").value) / 100,
+      };
+      const res = await fetch("/api/v1/simulate/tou", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById("q5-summary").textContent = `Error: ${data.detail}`;
+        return;
+      }
+      const a = data.selected.annualized_cost;
+      const be = data.selected.break_even_shift_pct_vs_flat;
+      document.getElementById("q5-summary").innerHTML =
+        `<div class="row"><span>Annual Flat vs ToU</span><strong>$${fmt(a.flat)} vs $${fmt(a.tou_shifted)}</strong></div>` +
+        `<div class="row"><span>Savings vs ToU base</span><strong style="color:var(--good)">$${fmt(a.savings_vs_tou_baseline)}/yr</strong></div>` +
+        `<div class="row"><span>Savings vs Flat</span><strong style="color:${a.savings_vs_flat >= 0 ? "var(--good)" : "var(--bad)"}">$${fmt(a.savings_vs_flat)}/yr</strong></div>` +
+        `<div class="row"><span>Break-even shift vs Flat</span><strong>${be !== null ? fmt(be, 1) + "%" : "N/A"}</strong></div>`;
+      drawTouSweep(data.sweep);
+    }
+
+    async function init() {
+      try {
+        const [health, summary, ts] = await Promise.all([
+          fetch("/health").then(r => r.json()),
+          fetch("/api/v1/summary").then(r => r.json()),
+          fetch("/api/v1/timeseries?limit=168").then(r => r.json()),
+        ]);
+        const pill = document.getElementById("status-pill");
+        pill.textContent = `API OK · v${health.bundle_version} · as of ${health.latest_hourly_timestamp.slice(0, 16).replace("T", " ")}`;
+        renderSummary(summary);
+        drawLineChart("ts-chart", ts.points, "global_active_kwh", "#38bdf8");
+        document.getElementById("ts-caption").textContent =
+          `Showing ${ts.count} hours ending ${ts.points[ts.points.length - 1].timestamp.slice(0, 16).replace("T", " ")}`;
+        await runSimulation();
+      } catch (err) {
+        const pill = document.getElementById("status-pill");
+        pill.textContent = "API Error";
+        pill.className = "pill err";
+      }
+    }
+
+    document.getElementById("sim-btn").addEventListener("click", runSimulation);
+    document.getElementById("wastage-btn").addEventListener("click", async () => {
+      const val = document.getElementById("wastage-input").value;
+      const body = val === "" ? {} : { actual_kwh: Number(val) };
+      const res = await fetch("/api/v1/wastage", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      });
+      if (res.ok) renderWastage(await res.json());
+    });
+    init();
+  </script>
+</body>
+</html>
