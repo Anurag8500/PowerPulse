@@ -1,0 +1,105 @@
+{
+  "bundle_version": "1.0.0",
+  "artifacts": [
+    "hourly_ridge.joblib",
+    "daily_ridge.joblib",
+    "monthly_ridge.joblib",
+    "risk_logreg.joblib"
+  ],
+  "hourly_features": [
+    "lag_1h",
+    "lag_2h",
+    "lag_3h",
+    "lag_24h",
+    "lag_168h",
+    "roll_mean_6h",
+    "roll_std_6h",
+    "roll_mean_24h",
+    "roll_std_24h",
+    "roll_mean_168h",
+    "voltage_v_lag1",
+    "reactive_power_kw_lag1",
+    "sub1_wh_lag1",
+    "sub2_wh_lag1",
+    "sub3_wh_lag1",
+    "unmetered_wh_lag1",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "is_weekend"
+  ],
+  "daily_features": [
+    "lag_1d",
+    "lag_2d",
+    "lag_7d",
+    "lag_14d",
+    "lag_30d",
+    "roll_mean_7d",
+    "roll_std_7d",
+    "roll_mean_30d",
+    "roll_std_30d",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "is_weekend"
+  ],
+  "monthly_features": [
+    "roll_mean_7d",
+    "roll_std_7d",
+    "roll_mean_30d",
+    "roll_std_30d",
+    "lag_1d",
+    "lag_7d",
+    "month_sin",
+    "month_cos"
+  ],
+  "hyperparams": {
+    "hourly_ridge_alpha": 100.0,
+    "daily_ridge_alpha": 100.0,
+    "monthly_ridge_alpha": 31.6228,
+    "risk_logreg_C": 0.0316228
+  },
+  "train_ranges": {
+    "hourly_start": "2006-12-23T18:00:00",
+    "hourly_end": "2009-09-04T13:00:00",
+    "hourly_rows": 23106,
+    "daily_start": "2007-01-16T00:00:00",
+    "daily_end": "2009-07-28T00:00:00",
+    "daily_rows": 893
+  },
+  "anomaly_thresholds": {
+    "mean": -0.0,
+    "std": 0.5873,
+    "median": -0.0698,
+    "mad": 0.2667,
+    "z_threshold": 3.0,
+    "mad_threshold": 3.5,
+    "z_cutoff_kwh": 1.7619,
+    "mad_cutoff_kwh": 1.3142
+  },
+  "high_usage_threshold_kwh": 2.397,
+  "daily_pi_quantiles": {
+    "pi_80": {
+      "q_low": -6.3165,
+      "q_high": 7.1927
+    },
+    "pi_95": {
+      "q_low": -11.0823,
+      "q_high": 12.0203
+    }
+  },
+  "monthly_pi_quantiles": {
+    "pi_80": {
+      "q_low": -87.2868,
+      "q_high": 87.0613
+    },
+    "pi_95": {
+      "q_low": -130.657,
+      "q_high": 112.648
+    }
+  }
+}
