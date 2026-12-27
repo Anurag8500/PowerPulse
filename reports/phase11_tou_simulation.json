@@ -1,0 +1,108 @@
+{
+  "tariff": {
+    "currency": "USD",
+    "flat_rate_per_kwh": 0.18,
+    "off_peak_rate_per_kwh": 0.12,
+    "mid_peak_rate_per_kwh": 0.18,
+    "peak_rate_per_kwh": 0.32,
+    "peak_hours": [
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "off_peak_hours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      22,
+      23
+    ]
+  },
+  "n_valid_hours": 34151,
+  "break_even_shift_pct_vs_flat": 46.71,
+  "peak_flexible_sub2_sub3_share_pct": 33.04,
+  "headline_30pct_shift": {
+    "n_valid_hours": 34151,
+    "currency": "USD",
+    "shift_fraction": 0.3,
+    "shift_pct": 30.0,
+    "energy_kwh": {
+      "total": 37279.6,
+      "peak_before": 11242.99,
+      "mid_peak": 17310.14,
+      "off_peak_before": 8726.47,
+      "shifted_to_off_peak": 3372.9,
+      "peak_after": 7870.09,
+      "off_peak_after": 12099.37,
+      "peak_share_pct": 30.16
+    },
+    "total_period_cost": {
+      "flat": 6710.33,
+      "tou_baseline": 7760.76,
+      "tou_shifted": 7086.18,
+      "savings_vs_tou_baseline": 674.58,
+      "savings_vs_flat": -375.85
+    },
+    "annualized_cost": {
+      "flat": 1721.25,
+      "tou_baseline": 1990.7,
+      "tou_shifted": 1817.66,
+      "savings_vs_tou_baseline": 173.03,
+      "savings_vs_flat": -96.41,
+      "monthly_avg_savings_vs_tou": 14.42,
+      "monthly_avg_savings_vs_flat": -8.03
+    },
+    "break_even_shift_pct_vs_flat": 46.71,
+    "peak_flexible_sub2_sub3_share_pct": 33.04
+  },
+  "sweep": [
+    {
+      "shift_pct": 0.0,
+      "annual_flat_cost": 1721.25,
+      "annual_tou_cost": 1990.7,
+      "annual_savings_vs_tou": 0.0,
+      "annual_savings_vs_flat": -269.44
+    },
+    {
+      "shift_pct": 10.0,
+      "annual_flat_cost": 1721.25,
+      "annual_tou_cost": 1933.02,
+      "annual_savings_vs_tou": 57.68,
+      "annual_savings_vs_flat": -211.77
+    },
+    {
+      "shift_pct": 20.0,
+      "annual_flat_cost": 1721.25,
+      "annual_tou_cost": 1875.34,
+      "annual_savings_vs_tou": 115.36,
+      "annual_savings_vs_flat": -154.09
+    },
+    {
+      "shift_pct": 30.0,
+      "annual_flat_cost": 1721.25,
+      "annual_tou_cost": 1817.66,
+      "annual_savings_vs_tou": 173.03,
+      "annual_savings_vs_flat": -96.41
+    },
+    {
+      "shift_pct": 40.0,
+      "annual_flat_cost": 1721.25,
+      "annual_tou_cost": 1759.98,
+      "annual_savings_vs_tou": 230.71,
+      "annual_savings_vs_flat": -38.73
+    },
+    {
+      "shift_pct": 50.0,
+      "annual_flat_cost": 1721.25,
+      "annual_tou_cost": 1702.3,
+      "annual_savings_vs_tou": 288.39,
+      "annual_savings_vs_flat": 18.95
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Electricity consumption forecasting, residual-based wastage/anomaly detection, and Time-of-Use (ToU) peak-shaving savings analysis built on the **UCI Individual Household Electric Power Consumption** dataset (2,075,259 1-minute readings).
 
-> **Status:** Phases 0–10 complete (through non-circular Logistic Regression next-hour high-usage risk model). Test ROC-AUC `0.8740`, PR-AUC `0.2978` (6.9× prevalence baseline). Ready for Phase 11 ToU simulator.
+> **Status:** Phases 0–11 complete (through configurable flat & Time-of-Use peak-shaving savings simulator). Break-even shift vs flat is `46.71%` (flexible sub-metered share = `33.04%`). Ready for Phase 12 serialized pipelines & CLI.
 
 ## Questions PowerPulse Will Answer
 
@@ -59,7 +59,7 @@ Powerpulse/
 | 8 | Daily & rolling 30-day monthly forecaster with prediction intervals | Done |
 | 9 | Residual-based wastage/anomaly detection (training-only thresholds) | Done |
 | 10 | Logistic Regression for next-hour (`t+1`) high-usage/anomaly risk | Done |
-| 11 | Configurable flat & Time-of-Use peak-shaving savings simulator | Planned |
+| 11 | Configurable flat & Time-of-Use peak-shaving savings simulator | Done |
 | 12 | Serialized `sklearn` pipelines (`joblib`) + inference CLI | Planned |
 | 13 | FastAPI REST backend + API tests | Planned |
 | 14 | Dashboard UI | Planned |
